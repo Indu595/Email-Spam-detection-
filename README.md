@@ -1,6 +1,6 @@
 # Message Guard
 
-A Flask frontend for the spam classifier in `spam.ipynb`.
+A Streamlit app for classifying SMS messages as spam or ham.
 
 ## Setup
 
@@ -8,9 +8,17 @@ Place the SMS dataset at `data/spam.csv`. It must contain the original columns `
 
 ```powershell
 python -m pip install -r requirements.txt
-python app.py
+python -m streamlit run app.py
 ```
 
-Open http://127.0.0.1:5000 in a browser, paste a message, and select **Check message**.
+Streamlit opens the app in your browser. Paste a message and select **Check message**.
 
-The app trains the TF-IDF and Linear SVC pipeline from `spam.csv` when it starts. The notebook's prediction bug is avoided by keeping preprocessing, vectorization, and classification in the same pipeline.
+The app trains and caches the TF-IDF and Linear SVC model from `data/spam.csv`. The CSV must contain the original columns `v1` (label: `spam` or `ham`) and `v2` (message text).
+
+## Deploy on Streamlit Community Cloud
+
+1. Push this project to a GitHub repository, including `data/spam.csv`.
+2. Sign in at [share.streamlit.io](https://share.streamlit.io/) with GitHub and select **Create app**.
+3. Choose the repository and branch, set the app file path to `app.py`, then deploy.
+
+Keep the dataset in the repository so the app can train its model during startup. Do not commit private or sensitive message data.
