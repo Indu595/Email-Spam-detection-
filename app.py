@@ -61,7 +61,6 @@ st.markdown(
     .hero-title em { color: #708d39; font-style: normal; }
     .lede { max-width: 330px; color: var(--muted); font-size: 17px; line-height: 1.5; }
     .model-status { margin-top: 42px; color: var(--ink); font: 500 12px 'DM Mono', monospace; }
-    .checker { padding: clamp(24px, 4vw, 46px); border: 1px solid #d6d5ca; background: #fbfaf6; box-shadow: 12px 12px 0 rgba(23,34,29,.09); }
     .checker-title { margin: 8px 0 24px; color: var(--ink); font-size: 32px; font-weight: 500; }
     div[data-testid="stTextArea"] textarea { min-height: 190px; border: 1px solid #d6d5ca; border-radius: 0; background: #f5f4ee; color: var(--ink); font: 16px/1.5 'Space Grotesk', sans-serif; }
     div[data-testid="stTextArea"] textarea:focus { border-color: var(--ink); box-shadow: 4px 4px 0 var(--lime); }
@@ -81,7 +80,6 @@ with intro:
     st.markdown('<p class="model-status">● &nbsp; Model ready for a check</p>', unsafe_allow_html=True)
 
 with checker:
-    st.markdown('<div class="checker">', unsafe_allow_html=True)
     st.markdown('<p class="eyebrow">01 / INBOX SCAN</p><h2 class="checker-title">What did they say?</h2>', unsafe_allow_html=True)
     message = st.text_area(
         "Message content",
@@ -99,4 +97,3 @@ with checker:
                 st.error("Spam detected")
             else:
                 st.success("Looks like ham")
-    st.markdown('</div>', unsafe_allow_html=True)
